@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Políticas y Certificado de Garantía - EVOBIKE</title>
+  <title>Políticas, Certificado de Garantía y Carta de Remisión - EVOBIKE</title>
   <style>
     :root {
       --evo-green: #0a6836;
@@ -105,7 +105,7 @@
       border: 1px solid var(--evo-border);
       border-radius: 8px;
       padding: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .auto-box-label {
@@ -118,9 +118,11 @@
     }
 
     .auto-box-value {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-main);
+      line-height: 1.35;
+      word-break: break-word;
     }
 
     .divider {
@@ -251,6 +253,10 @@
       display: flex;
       align-items: baseline;
       gap: 6px;
+    }
+
+    .info-item.full-span {
+      grid-column: span 2;
     }
 
     .info-item strong {
@@ -502,6 +508,135 @@
       color: var(--text-main);
     }
 
+    /* ===== ESTILOS ESPECÍFICOS PÁGINA 4: CARTA DE REMISIÓN ===== */
+    .remision-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 10.8px;
+    }
+
+    .remision-table th {
+      background: var(--evo-green);
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 9.5px;
+      letter-spacing: 0.4px;
+      padding: 9px 10px;
+      border: 1px solid var(--evo-green-dark);
+      text-align: left;
+    }
+
+    .remision-table th.center,
+    .remision-table td.center {
+      text-align: center;
+    }
+
+    .remision-table th.right,
+    .remision-table td.right {
+      text-align: right;
+    }
+
+    .remision-table td {
+      border: 1px solid #cbd5e1;
+      padding: 14px 10px;
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    .desc-title {
+      font-weight: 700;
+      color: var(--evo-green-dark);
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .desc-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .total-summary-box {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .total-words-card {
+      background: var(--evo-green-light);
+      border: 1px solid var(--evo-border);
+      border-left: 4px solid var(--evo-green);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .total-words-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--evo-green-dark);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .total-words-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .total-amount-card {
+      background: var(--evo-green);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: right;
+    }
+
+    .total-amount-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.9;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .total-amount-value {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .conformity-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--evo-green-dark);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 10.3px;
+      line-height: 1.55;
+      text-align: justify;
+      color: var(--text-main);
+      margin-bottom: 24px;
+    }
+
+    .conformity-box strong {
+      color: var(--evo-green-dark);
+    }
+
     /* Pie de página */
     .sheet-footer {
       margin-top: auto;
@@ -573,7 +708,7 @@
       <img src="evobike.jpg" alt="EVOBIKE" />
       <div>
         <h1>Generador de Garantía</h1>
-        <span>Formato Carta · 3 Páginas</span>
+        <span>Formato Carta · 4 Páginas</span>
       </div>
     </div>
 
@@ -615,8 +750,36 @@
       <input type="text" id="dealerName" placeholder="Ej. EVOBIKE Cortázar" />
     </div>
 
+    <hr class="divider" />
+    <div class="section-mini-title">Datos de la Carta de Remisión</div>
+
+    <div class="form-group">
+      <label for="vehiclePrice">Valor del vehículo ($ MXN)</label>
+      <input type="number" id="vehiclePrice" step="0.01" min="0" placeholder="Ej. 15500.00" />
+    </div>
+
+    <div class="auto-box">
+      <div class="auto-box-label">Valor en letra (automático)</div>
+      <div class="auto-box-value" id="sidebarPriceWords">CERO PESOS 00/100 M.N.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="businessAddress">Dirección del negocio donde se vendió</label>
+      <input type="text" id="businessAddress" placeholder="Ej. Calle Roble #1000, Col. Fresno, Cortázar, Gto." />
+    </div>
+
+    <div class="form-group">
+      <label for="businessPhone">Número de teléfono</label>
+      <input type="text" id="businessPhone" placeholder="Ej. 411 123 4567" />
+    </div>
+
+    <div class="form-group">
+      <label for="sellerName">Nombre del vendedor</label>
+      <input type="text" id="sellerName" placeholder="Ej. Juan Pérez López" />
+    </div>
+
     <button class="btn-print" onclick="window.print()">
-      🖨️ Imprimir / Guardar PDF (3 hojas)
+      🖨️ Imprimir / Guardar PDF (4 hojas)
     </button>
 
     <p class="helper-note">
@@ -624,7 +787,7 @@
     </p>
   </aside>
 
-  <!-- DOCUMENTO DE 3 PÁGINAS TAMAÑO CARTA -->
+  <!-- DOCUMENTO DE 4 PÁGINAS TAMAÑO CARTA -->
   <main class="preview-area">
 
     <!-- ==================== PÁGINA 1 ==================== -->
@@ -709,7 +872,7 @@
 
       <footer class="sheet-footer">
         <span>EVOBIKE · Políticas de Garantía</span>
-        <span>Página 1 de 3</span>
+        <span>Página 1 de 4</span>
       </footer>
     </section>
 
@@ -760,7 +923,7 @@
 
       <footer class="sheet-footer">
         <span>EVOBIKE · Excepciones y Carta de Servicios</span>
-        <span>Página 2 de 3</span>
+        <span>Página 2 de 4</span>
       </footer>
     </section>
 
@@ -862,133 +1025,91 @@
 
       <footer class="sheet-footer">
         <span>EVOBIKE · Checklist y Recomendaciones</span>
-        <span>Página 3 de 3</span>
+        <span>Página 3 de 4</span>
       </footer>
     </section>
 
-  </main>
+    <!-- ==================== PÁGINA 4: CARTA DE REMISIÓN ==================== -->
+    <section class="sheet">
+      <header class="sheet-header">
+        <img src="evobike.jpg" alt="EVOBIKE Logo" class="sheet-logo" />
+        <div class="sheet-title-block">
+          <h2>Carta de Remisión</h2>
+          <p>Comprobante de Venta y Entrega de Vehículo · EVOBIKE</p>
+        </div>
+      </header>
 
-  <script>
-    const meses = [
-      "enero", "febrero", "marzo", "abril", "mayo", "junio",
-      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
-    ];
+      <h3 class="doc-section-title">Datos Generales del Establecimiento y Venta</h3>
 
-    const etiquetasServicio = [
-      "1er Servicio (2 meses)",
-      "2do Servicio (4 meses)",
-      "3er Servicio (6 meses)",
-      "4to Servicio (8 meses)",
-      "5to Servicio (10 meses)",
-      "6to Servicio (12 meses)"
-    ];
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Fecha de Emisión:</strong>
+          <span class="info-value" id="remIssueShort"></span>
+        </div>
+        <div class="info-item">
+          <strong>No. de Nota de Remisión:</strong>
+          <span class="info-value" id="remInvoice"></span>
+        </div>
+        <div class="info-item">
+          <strong>Distribuidor Autorizado:</strong>
+          <span class="info-value" id="remDealer"></span>
+        </div>
+        <div class="info-item">
+          <strong>Teléfono:</strong>
+          <span class="info-value" id="remPhone"></span>
+        </div>
+        <div class="info-item full-span">
+          <strong>Dirección del Negocio:</strong>
+          <span class="info-value" id="remAddress"></span>
+        </div>
+        <div class="info-item full-span">
+          <strong>Nombre del Vendedor:</strong>
+          <span class="info-value" id="remSeller"></span>
+        </div>
+      </div>
 
-    function parseLocalDate(dateStr) {
-      const [y, m, d] = dateStr.split("-").map(Number);
-      return new Date(y, m - 1, d);
-    }
+      <h3 class="doc-section-title">Datos del Comprador y Vehículo</h3>
 
-    function addMonthsSafe(date, monthsToAdd) {
-      const targetYear = date.getFullYear();
-      const targetMonth = date.getMonth() + monthsToAdd;
-      const originalDay = date.getDate();
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Propietario / Cliente:</strong>
+          <span class="info-value" id="remOwner"></span>
+        </div>
+        <div class="info-item">
+          <strong>Modelo del Vehículo:</strong>
+          <span class="info-value" id="remModel"></span>
+        </div>
+        <div class="info-item">
+          <strong>No. de Serie / Cuadro:</strong>
+          <span class="info-value" id="remSerial"></span>
+        </div>
+        <div class="info-item">
+          <strong>Vigencia de Garantía:</strong>
+          <span class="info-value" id="remRange">—</span>
+        </div>
+      </div>
 
-      const firstOfTarget = new Date(targetYear, targetMonth, 1);
-      const lastDayOfTarget = new Date(
-        firstOfTarget.getFullYear(),
-        firstOfTarget.getMonth() + 1,
-        0
-      ).getDate();
+      <h3 class="doc-section-title">Concepto de Venta y Descripción del Vehículo</h3>
 
-      return new Date(
-        firstOfTarget.getFullYear(),
-        firstOfTarget.getMonth(),
-        Math.min(originalDay, lastDayOfTarget)
-      );
-    }
-
-    function addDays(date, days) {
-      const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-      result.setDate(result.getDate() + days);
-      return result;
-    }
-
-    function formatLong(date) {
-      return `${date.getDate()} de ${meses[date.getMonth()]} del ${date.getFullYear()}`;
-    }
-
-    function formatShort(date) {
-      const dd = String(date.getDate()).padStart(2, "0");
-      const mm = String(date.getMonth() + 1).padStart(2, "0");
-      const yyyy = date.getFullYear();
-      return `${dd}/${mm}/${yyyy}`;
-    }
-
-    function updateDocument() {
-      const startInput = document.getElementById("startDate").value;
-      if (!startInput) return;
-
-      const startDate = parseLocalDate(startInput);
-      const endDate = addMonthsSafe(startDate, 12);
-
-      const startLong = formatLong(startDate);
-      const endLong = formatLong(endDate);
-      const startShort = formatShort(startDate);
-      const endShort = formatShort(endDate);
-
-      document.getElementById("sidebarEndDate").textContent = endLong;
-      document.getElementById("docIssueShort").textContent = startShort;
-      document.getElementById("docStartLong").textContent = startLong;
-      document.getElementById("docEndLong").textContent = endLong;
-      document.getElementById("clauseStartLong").textContent = startLong;
-      document.getElementById("clauseEndLong").textContent = endLong;
-      document.getElementById("p2Range").textContent = `${startShort} al ${endShort}`;
-
-      const tbody = document.getElementById("serviceTableBody");
-      tbody.innerHTML = "";
-
-      for (let i = 1; i <= 6; i++) {
-        const serviceDate = addMonthsSafe(startDate, i * 2);
-        const limitDate = addDays(serviceDate, 5);
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="col-service">${etiquetasServicio[i - 1]}</td>
-          <td class="col-date">${formatShort(serviceDate)}</td>
-          <td class="col-limit">Hasta ${formatShort(limitDate)}</td>
-          <td class="col-sign"></td>
-        `;
-        tbody.appendChild(tr);
-      }
-    }
-
-    function bindTextField(inputId, outputId) {
-      const input = document.getElementById(inputId);
-      const output = document.getElementById(outputId);
-      input.addEventListener("input", () => {
-        output.textContent = input.value.trim();
-      });
-    }
-
-    // Inicializar con la fecha actual del dispositivo
-    (function init() {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, "0");
-      const dd = String(today.getDate()).padStart(2, "0");
-
-      const startDateInput = document.getElementById("startDate");
-      startDateInput.value = `${yyyy}-${mm}-${dd}`;
-      startDateInput.addEventListener("change", updateDocument);
-
-      bindTextField("ownerName", "docOwner");
-      bindTextField("bikeModel", "docModel");
-      bindTextField("serialNumber", "docSerial");
-      bindTextField("invoiceNumber", "docInvoice");
-      bindTextField("dealerName", "docDealer");
-
-      updateDocument();
-    })();
-  </script>
-</body>
-</html>
+      <table class="remision-table">
+        <thead>
+          <tr>
+            <th class="center" style="width: 12%;">Cantidad</th>
+            <th style="width: 52%;">Descripción</th>
+            <th class="right" style="width: 18%;">Precio Unitario</th>
+            <th class="right" style="width: 18%;">Importe</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="center"><strong>1</strong></td>
+            <td>
+              <div class="desc-title">Bicicleta / Vehículo Eléctrico EVOBIKE</div>
+              <div class="desc-meta">
+                Modelo: <strong id="remDescModel">—</strong><br />
+                No. de Serie / Cuadro: <strong id="remDescSerial">—</strong><br />
+                Incluye cargador, llaves/accesorios de fábrica, certificado de garantía y carta de servicios preventivos.
+              </div>
+            </td>
+            <td class="right" id="remUnitPrice">$0.00</td>
+            <td class="right"><strong id="remAmount">$0.00</strong></td>
