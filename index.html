@@ -765,12 +765,12 @@
 
     <div class="form-group">
       <label for="businessAddress">Dirección del negocio donde se vendió</label>
-      <input type="text" id="businessAddress" placeholder="Ej. Calle Roble #1000, Col. Fresno, Cortázar, Gto." />
+      <input type="text" id="businessAddress" value="MELCHOR OCAMPO 364, ZONA CENTRO" readonly />
     </div>
 
     <div class="form-group">
       <label for="businessPhone">Número de teléfono</label>
-      <input type="text" id="businessPhone" placeholder="Ej. 411 123 4567" />
+      <input type="text" id="businessPhone" value="443-307-8897" readonly />
     </div>
 
     <div class="form-group">
@@ -1056,11 +1056,11 @@
         </div>
         <div class="info-item">
           <strong>Teléfono:</strong>
-          <span class="info-value" id="remPhone"></span>
+          <span class="info-value" id="remPhone">443-307-8897</span>
         </div>
         <div class="info-item full-span">
           <strong>Dirección del Negocio:</strong>
-          <span class="info-value" id="remAddress"></span>
+          <span class="info-value" id="remAddress">MELCHOR OCAMPO 364, ZONA CENTRO</span>
         </div>
         <div class="info-item full-span">
           <strong>Nombre del Vendedor:</strong>
@@ -1113,3 +1113,351 @@
             </td>
             <td class="right" id="remUnitPrice">$0.00</td>
             <td class="right"><strong id="remAmount">$0.00</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="total-summary-box">
+        <div class="total-words-card">
+          <div class="total-words-label">Total con letra (Moneda Nacional)</div>
+          <div class="total-words-text" id="remTotalWords">CERO PESOS 00/100 M.N.</div>
+        </div>
+        <div class="total-amount-card">
+          <div class="total-amount-label">Total a Pagar (MXN)</div>
+          <div class="total-amount-value" id="remTotalAmount">$0.00</div>
+        </div>
+      </div>
+
+      <h3 class="doc-section-title">Declaración de Entrega y Conformidad</h3>
+
+      <div class="conformity-box">
+        Por medio de la presente carta de remisión, el comprador declara recibir a su entera satisfacción el vehículo eléctrico <strong>EVOBIKE</strong> descrito en este documento, en <strong>óptimas condiciones físicas, estéticas y mecánicas</strong>, así como su cargador, accesorios correspondientes, el <strong>Certificado y Políticas de Garantía</strong> y la <strong>Carta de Servicios Preventivos</strong> anexos, manifestando conocer y aceptar los términos, condiciones y fechas de mantenimiento obligatorio establecidos para conservar la vigencia de la garantía.
+      </div>
+
+      <footer class="sheet-footer">
+        <span>EVOBIKE · Carta de Remisión</span>
+        <span>Página 4 de 4</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    const meses = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+
+    const etiquetasServicio = [
+      "1er Servicio (2 meses)",
+      "2do Servicio (4 meses)",
+      "3er Servicio (6 meses)",
+      "4to Servicio (8 meses)",
+      "5to Servicio (10 meses)",
+      "6to Servicio (12 meses)"
+    ];
+
+    // ===== UTILIDADES DE FECHA =====
+    function parseLocalDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addMonthsSafe(date, monthsToAdd) {
+      const targetYear = date.getFullYear();
+      const targetMonth = date.getMonth() + monthsToAdd;
+      const originalDay = date.getDate();
+
+      const firstOfTarget = new Date(targetYear, targetMonth, 1);
+      const lastDayOfTarget = new Date(
+        firstOfTarget.getFullYear(),
+        firstOfTarget.getMonth() + 1,
+        0
+      ).getDate();
+
+      return new Date(
+        firstOfTarget.getFullYear(),
+        firstOfTarget.getMonth(),
+        Math.min(originalDay, lastDayOfTarget)
+      );
+    }
+
+    function addDays(date, days) {
+      const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      result.setDate(result.getDate() + days);
+      return result;
+    }
+
+    function formatLong(date) {
+      return `${date.getDate()} de ${meses[date.getMonth()]} del ${date.getFullYear()}`;
+    }
+
+    function formatShort(date) {
+      const dd = String(date.getDate()).padStart(2, "0");
+      const mm = String(date.getMonth() + 1).padStart(2, "0");
+      const yyyy = date.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    // ===== FORMATEO DE MONEDA MXN =====
+    function formatCurrencyMXN(value) {
+      const num = isNaN(value) || value < 0 ? 0 : value;
+      return num.toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    // ===== CONVERSIÓN DE NÚMERO A LETRAS EN ESPAÑOL (MXN) =====
+    function unidades(num) {
+      switch (num) {
+        case 1: return "UN";
+        case 2: return "DOS";
+        case 3: return "TRES";
+        case 4: return "CUATRO";
+        case 5: return "CINCO";
+        case 6: return "SEIS";
+        case 7: return "SIETE";
+        case 8: return "OCHO";
+        case 9: return "NUEVE";
+        default: return "";
+      }
+    }
+
+    function decenas(num) {
+      const decena = Math.floor(num / 10);
+      const unidad = num - decena * 10;
+
+      switch (decena) {
+        case 1:
+          switch (unidad) {
+            case 0: return "DIEZ";
+            case 1: return "ONCE";
+            case 2: return "DOCE";
+            case 3: return "TRECE";
+            case 4: return "CATORCE";
+            case 5: return "QUINCE";
+            default: return "DIECI" + unidades(unidad);
+          }
+        case 2:
+          if (unidad === 0) return "VEINTE";
+          return "VEINTI" + unidades(unidad);
+        case 3: return decenasY("TREINTA", unidad);
+        case 4: return decenasY("CUARENTA", unidad);
+        case 5: return decenasY("CINCUENTA", unidad);
+        case 6: return decenasY("SESENTA", unidad);
+        case 7: return decenasY("SETENTA", unidad);
+        case 8: return decenasY("OCHENTA", unidad);
+        case 9: return decenasY("NOVENTA", unidad);
+        case 0: return unidades(unidad);
+        default: return "";
+      }
+    }
+
+    function decenasY(strSin, numUnidades) {
+      if (numUnidades > 0) return `${strSin} Y ${unidades(numUnidades)}`;
+      return strSin;
+    }
+
+    function centenas(num) {
+      const centena = Math.floor(num / 100);
+      const resto = num - centena * 100;
+
+      switch (centena) {
+        case 1:
+          if (resto > 0) return "CIENTO " + decenas(resto);
+          return "CIEN";
+        case 2: return "DOSCIENTOS " + decenas(resto);
+        case 3: return "TRESCIENTOS " + decenas(resto);
+        case 4: return "CUATROCIENTOS " + decenas(resto);
+        case 5: return "QUINIENTOS " + decenas(resto);
+        case 6: return "SEISCIENTOS " + decenas(resto);
+        case 7: return "SETECIENTOS " + decenas(resto);
+        case 8: return "OCHOCIENTOS " + decenas(resto);
+        case 9: return "NOVECIENTOS " + decenas(resto);
+        default: return decenas(resto);
+      }
+    }
+
+    function seccion(num, divisor, strSingular, strPlural) {
+      const cientos = Math.floor(num / divisor);
+      const resto = num - cientos * divisor;
+
+      let letras = "";
+      if (cientos > 0) {
+        if (cientos > 1) {
+          letras = `${centenas(cientos).trim()} ${strPlural}`;
+        } else {
+          letras = strSingular;
+        }
+      }
+      return letras.trim();
+    }
+
+    function miles(num) {
+      const divisor = 1000;
+      const cientos = Math.floor(num / divisor);
+      const resto = num - cientos * divisor;
+
+      const strMiles = seccion(num, divisor, "MIL", "MIL");
+      const strCentenas = centenas(resto).trim();
+
+      if (strMiles === "") return strCentenas;
+      return `${strMiles} ${strCentenas}`.trim();
+    }
+
+    function millones(num) {
+      const divisor = 1000000;
+      const cientos = Math.floor(num / divisor);
+      const resto = num - cientos * divisor;
+
+      const strMillones = seccion(num, divisor, "UN MILLÓN", "MILLONES");
+      const strMiles = miles(resto).trim();
+
+      if (strMillones === "") return strMiles;
+      if (strMiles === "") return `${strMillones}`;
+      return `${strMillones} ${strMiles}`.trim();
+    }
+
+    function numeroALetrasMXN(cantidad) {
+      const valor = isNaN(cantidad) || cantidad < 0 ? 0 : cantidad;
+      const enteros = Math.floor(valor);
+      let centavos = Math.round((valor - enteros) * 100);
+
+      let enterosAjustados = enteros;
+      if (centavos === 100) {
+        enterosAjustados += 1;
+        centavos = 0;
+      }
+
+      const centavosStr = String(centavos).padStart(2, "0");
+
+      if (enterosAjustados === 0) {
+        return `CERO PESOS ${centavosStr}/100 M.N.`;
+      }
+
+      const textoEntero = millones(enterosAjustados).replace(/\s+/g, " ").trim();
+      const moneda = enterosAjustados === 1 ? "PESO" : "PESOS";
+      return `${textoEntero} ${moneda} ${centavosStr}/100 M.N.`;
+    }
+
+    // ===== ACTUALIZACIÓN DE FECHAS Y TABLA DE SERVICIOS =====
+    function updateDocument() {
+      const startInput = document.getElementById("startDate").value;
+      if (!startInput) return;
+
+      const startDate = parseLocalDate(startInput);
+      const endDate = addMonthsSafe(startDate, 12);
+
+      const startLong = formatLong(startDate);
+      const endLong = formatLong(endDate);
+      const startShort = formatShort(startDate);
+      const endShort = formatShort(endDate);
+      const rangeText = `${startShort} al ${endShort}`;
+
+      // Página 1 y sidebar
+      document.getElementById("sidebarEndDate").textContent = endLong;
+      document.getElementById("docIssueShort").textContent = startShort;
+      document.getElementById("docStartLong").textContent = startLong;
+      document.getElementById("docEndLong").textContent = endLong;
+      document.getElementById("clauseStartLong").textContent = startLong;
+      document.getElementById("clauseEndLong").textContent = endLong;
+
+      // Página 2
+      document.getElementById("p2Range").textContent = rangeText;
+
+      // Página 4 (Carta de Remisión)
+      document.getElementById("remIssueShort").textContent = startShort;
+      document.getElementById("remRange").textContent = rangeText;
+
+      const tbody = document.getElementById("serviceTableBody");
+      tbody.innerHTML = "";
+
+      for (let i = 1; i <= 6; i++) {
+        const serviceDate = addMonthsSafe(startDate, i * 2);
+        const limitDate = addDays(serviceDate, 5);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="col-service">${etiquetasServicio[i - 1]}</td>
+          <td class="col-date">${formatShort(serviceDate)}</td>
+          <td class="col-limit">Hasta ${formatShort(limitDate)}</td>
+          <td class="col-sign"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    // ===== ACTUALIZACIÓN DE PRECIO Y LETRAS =====
+    function updatePrice() {
+      const raw = document.getElementById("vehiclePrice").value;
+      const num = parseFloat(raw);
+      const safeNum = isNaN(num) || num < 0 ? 0 : num;
+
+      const formatted = formatCurrencyMXN(safeNum);
+      const inWords = numeroALetrasMXN(safeNum);
+
+      document.getElementById("sidebarPriceWords").textContent = inWords;
+      document.getElementById("remUnitPrice").textContent = formatted;
+      document.getElementById("remAmount").textContent = formatted;
+      document.getElementById("remTotalAmount").textContent = formatted;
+      document.getElementById("remTotalWords").textContent = inWords;
+    }
+
+    // ===== VINCULACIÓN DE CAMPOS DE TEXTO EN TIEMPO REAL =====
+    function bindTextField(inputId, outputIds, fallback = "") {
+      const input = document.getElementById(inputId);
+      const outputs = Array.isArray(outputIds) ? outputIds : [outputIds];
+
+      input.addEventListener("input", () => {
+        const val = input.value.trim();
+        outputs.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (id === "remDescModel" || id === "remDescSerial") {
+            el.textContent = val || fallback || "—";
+          } else {
+            el.textContent = val;
+          }
+        });
+      });
+    }
+
+    // Inicialización al cargar la página
+    (function init() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+
+      const startDateInput = document.getElementById("startDate");
+      startDateInput.value = `${yyyy}-${mm}-${dd}`;
+      startDateInput.addEventListener("change", updateDocument);
+
+      // Campos originales sincronizados con Página 1 y Página 4
+      bindTextField("ownerName", ["docOwner", "remOwner"]);
+      bindTextField("bikeModel", ["docModel", "remModel", "remDescModel"], "—");
+      bindTextField("serialNumber", ["docSerial", "remSerial", "remDescSerial"], "—");
+      bindTextField("invoiceNumber", ["docInvoice", "remInvoice"]);
+      bindTextField("dealerName", ["docDealer", "remDealer"]);
+
+      // Nuevos campos de la Carta de Remisión
+      bindTextField("businessAddress", "remAddress");
+      bindTextField("businessPhone", "remPhone");
+      bindTextField("sellerName", "remSeller");
+
+      // Asegurar valores fijos en la Carta de Remisión al cargar
+      document.getElementById("remAddress").textContent = "MELCHOR OCAMPO 364, ZONA CENTRO";
+      document.getElementById("remPhone").textContent = "443-307-8897";
+
+      const priceInput = document.getElementById("vehiclePrice");
+      priceInput.addEventListener("input", updatePrice);
+
+      updateDocument();
+      updatePrice();
+    })();
+  </script>
+</body>
+</html>
