@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Políticas y Certificado de Garantía - EVOBIKE</title>
+  <style>
+    :root {
+      --evo-green: #0a6836;
+      --evo-green-dark: #074c27;
+      --evo-green-light: #eef6f1;
+      --evo-border: #cfe0d6;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --bg-app: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== PANEL LATERAL (NO SE IMPRIME) ===== */
+    .sidebar {
+      width: 340px;
+      background: #ffffff;
+      border-right: 1px solid #d1d5db;
+      padding: 24px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
+      z-index: 10;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--evo-green);
+    }
+
+    .sidebar-header img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sidebar-header h1 {
+      font-size: 15px;
+      color: var(--evo-green-dark);
+      line-height: 1.25;
+    }
+
+    .sidebar-header span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--evo-green);
+      box-shadow: 0 0 0 3px rgba(10, 104, 54, 0.12);
+    }
+
+    .auto-box {
+      background: var(--evo-green-light);
+      border: 1px solid var(--evo-border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .auto-box-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--evo-green-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .auto-box-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 18px 0;
+    }
+
+    .section-mini-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .btn-print {
+      width: 100%;
+      background: var(--evo-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+
+    .btn-print:hover {
+      background: var(--evo-green-dark);
+    }
+
+    .helper-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+
+    /* ===== ÁREA DE VISTA PREVIA ===== */
+    .preview-area {
+      margin-left: 340px;
+      flex: 1;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* ===== HOJA TAMAÑO CARTA (8.5in x 11in) ===== */
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      padding: 0.5in 0.55in 0.45in 0.55in;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Encabezado de hoja */
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--evo-green);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-logo {
+      height: 54px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+    }
+
+    .sheet-title-block {
+      text-align: right;
+    }
+
+    .sheet-title-block h2 {
+      font-size: 16px;
+      color: var(--evo-green-dark);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .sheet-title-block p {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Bloque de datos del certificado */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      background: var(--evo-green-light);
+      border: 1px solid var(--evo-border);
+      border-left: 4px solid var(--evo-green);
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .info-item {
+      font-size: 10.5px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .info-item strong {
+      color: var(--evo-green-dark);
+      white-space: nowrap;
+    }
+
+    .info-value {
+      flex: 1;
+      border-bottom: 1px dotted #94a3b8;
+      min-height: 14px;
+      color: var(--text-main);
+      font-weight: 600;
+      padding-left: 2px;
+    }
+
+    .vigencia-banner {
+      background: var(--evo-green);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 11px;
+      text-align: center;
+      margin-bottom: 14px;
+      letter-spacing: 0.2px;
+    }
+
+    .vigencia-banner strong {
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Títulos de sección */
+    .doc-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--evo-green-dark);
+      border-bottom: 1.5px solid var(--evo-border);
+      padding-bottom: 4px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .doc-section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 13px;
+      background: var(--evo-green);
+      border-radius: 2px;
+    }
+
+    /* Cláusulas */
+    .clauses-list {
+      list-style: none;
+      counter-reset: clause;
+      display: flex;
+      flex-direction: column;
+      gap: 7.5px;
+    }
+
+    .clauses-list li {
+      counter-increment: clause;
+      font-size: 10.2px;
+      line-height: 1.44;
+      text-align: justify;
+      padding-left: 22px;
+      position: relative;
+      color: #1f2937;
+    }
+
+    .clauses-list li::before {
+      content: counter(clause) ".";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+      color: var(--evo-green);
+    }
+
+    .address-callout {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--evo-green-dark);
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-size: 10px;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    .address-callout strong {
+      color: var(--evo-green-dark);
+    }
+
+    /* Excepciones (Página 2) */
+    .exceptions-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+      margin-bottom: 16px;
+    }
+
+    .exceptions-list li {
+      font-size: 10px;
+      line-height: 1.38;
+      text-align: justify;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .exceptions-list li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      top: -1px;
+      color: var(--evo-green);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    /* Tabla de Carta de Servicios */
+    .service-intro {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      line-height: 1.38;
+    }
+
+    .service-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      font-size: 10.5px;
+    }
+
+    .service-table th {
+      background: var(--evo-green);
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 9.5px;
+      letter-spacing: 0.4px;
+      padding: 8px 10px;
+      border: 1px solid var(--evo-green-dark);
+      text-align: center;
+    }
+
+    .service-table td {
+      border: 1px solid #cbd5e1;
+      padding: 11px 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .service-table tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .service-table td.col-service {
+      font-weight: 700;
+      color: var(--evo-green-dark);
+      text-align: left;
+      width: 24%;
+    }
+
+    .service-table td.col-date {
+      font-weight: 700;
+      width: 18%;
+    }
+
+    .service-table td.col-limit {
+      color: var(--text-muted);
+      font-size: 10px;
+      width: 20%;
+    }
+
+    .service-table td.col-sign {
+      width: 38%;
+    }
+
+    /* Checklist (Página 3) */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px 14px;
+      margin-bottom: 20px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 8px 10px;
+      font-size: 10px;
+      line-height: 1.38;
+    }
+
+    .check-box {
+      width: 13px;
+      height: 13px;
+      min-width: 13px;
+      border: 1.5px solid var(--evo-green);
+      border-radius: 3px;
+      margin-top: 2px;
+      background: #ffffff;
+    }
+
+    .check-item strong {
+      color: var(--evo-green-dark);
+    }
+
+    /* Recomendaciones (Página 3) */
+    .reco-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .reco-card {
+      background: var(--evo-green-light);
+      border: 1px solid var(--evo-border);
+      border-top: 3px solid var(--evo-green);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .reco-card h4 {
+      font-size: 11px;
+      color: var(--evo-green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    .reco-card p {
+      font-size: 10.2px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    /* Pie de página */
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    /* ===== CONFIGURACIÓN DE IMPRESIÓN ===== */
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        display: block;
+      }
+
+      .sidebar {
+        display: none !important;
+      }
+
+      .preview-area {
+        margin-left: 0;
+        padding: 0;
+        gap: 0;
+        display: block;
+      }
+
+      .sheet {
+        box-shadow: none;
+        margin: 0;
+        width: 8.5in;
+        height: 11in;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #d1d5db;
+      }
+      .preview-area {
+        margin-left: 0;
+        overflow-x: auto;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANEL DE CONTROL -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="evobike.jpg" alt="EVOBIKE" />
+      <div>
+        <h1>Generador de Garantía</h1>
+        <span>Formato Carta · 3 Páginas</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="startDate">Fecha de inicio de garantía *</label>
+      <input type="date" id="startDate" />
+    </div>
+
+    <div class="auto-box">
+      <div class="auto-box-label">Término automático (1 año)</div>
+      <div class="auto-box-value" id="sidebarEndDate">—</div>
+    </div>
+
+    <hr class="divider" />
+    <div class="section-mini-title">Datos opcionales del cliente / vehículo</div>
+
+    <div class="form-group">
+      <label for="ownerName">Nombre del propietario</label>
+      <input type="text" id="ownerName" placeholder="Dejar vacío para llenar a mano" />
+    </div>
+
+    <div class="form-group">
+      <label for="bikeModel">Modelo de bicicleta eléctrica</label>
+      <input type="text" id="bikeModel" placeholder="Ej. EVOBIKE Urban Pro" />
+    </div>
+
+    <div class="form-group">
+      <label for="serialNumber">Número de serie / cuadro</label>
+      <input type="text" id="serialNumber" placeholder="Ej. EVO-2026-00412" />
+    </div>
+
+    <div class="form-group">
+      <label for="invoiceNumber">No. de nota de remisión</label>
+      <input type="text" id="invoiceNumber" placeholder="Ej. NR-0148" />
+    </div>
+
+    <div class="form-group">
+      <label for="dealerName">Distribuidor autorizado</label>
+      <input type="text" id="dealerName" placeholder="Ej. EVOBIKE Cortázar" />
+    </div>
+
+    <button class="btn-print" onclick="window.print()">
+      🖨️ Imprimir / Guardar PDF (3 hojas)
+    </button>
+
+    <p class="helper-note">
+      <strong>Tip de impresión:</strong> En el cuadro de impresión selecciona tamaño <strong>Carta (Letter)</strong>, márgenes <strong>Ninguno</strong> y activa <strong>Gráficos de fondo</strong>.
+    </p>
+  </aside>
+
+  <!-- DOCUMENTO DE 3 PÁGINAS TAMAÑO CARTA -->
+  <main class="preview-area">
+
+    <!-- ==================== PÁGINA 1 ==================== -->
+    <section class="sheet">
+      <header class="sheet-header">
+        <img src="evobike.jpg" alt="EVOBIKE Logo" class="sheet-logo" />
+        <div class="sheet-title-block">
+          <h2>Políticas y Certificado de Garantía</h2>
+          <p>Bicicletas Eléctricas EVOBIKE · Documento Oficial</p>
+        </div>
+      </header>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Propietario:</strong>
+          <span class="info-value" id="docOwner"></span>
+        </div>
+        <div class="info-item">
+          <strong>Nota de Remisión:</strong>
+          <span class="info-value" id="docInvoice"></span>
+        </div>
+        <div class="info-item">
+          <strong>Modelo:</strong>
+          <span class="info-value" id="docModel"></span>
+        </div>
+        <div class="info-item">
+          <strong>No. de Serie:</strong>
+          <span class="info-value" id="docSerial"></span>
+        </div>
+        <div class="info-item">
+          <strong>Distribuidor:</strong>
+          <span class="info-value" id="docDealer"></span>
+        </div>
+        <div class="info-item">
+          <strong>Fecha de Emisión:</strong>
+          <span class="info-value" id="docIssueShort"></span>
+        </div>
+      </div>
+
+      <div class="vigencia-banner">
+        VIGENCIA DE GARANTÍA: Válida a partir del <strong id="docStartLong">—</strong> al <strong id="docEndLong">—</strong>.
+      </div>
+
+      <h3 class="doc-section-title">Términos y Condiciones Generales de Garantía</h3>
+
+      <ol class="clauses-list">
+        <li>
+          <strong>Cobertura de la garantía:</strong> EVOBIKE garantiza sus productos por el término descrito en este certificado y en la Carta de Servicios anexa. EVOBIKE se responsabiliza por cualquier defecto o falla en el material de fabricación, siempre que sea debidamente verificado por el área de Servicio Técnico Autorizado.
+        </li>
+        <li>
+          <strong>Periodo de vigencia:</strong> La presente garantía será válida a partir del <strong id="clauseStartLong">—</strong> al <strong id="clauseEndLong">—</strong> (un año calendario), sujeta al cumplimiento estricto de los mantenimientos preventivos programados.
+        </li>
+        <li>
+          <strong>Activación y requisitos:</strong> Para activar la garantía, el propietario deberá presentar la nota de remisión y el presente certificado de garantía para poder llevar a cabo el diagnóstico y la correspondiente solución, la cual será válida únicamente si es emitida por el mismo distribuidor donde se adquirió el vehículo.
+        </li>
+        <li>
+          <strong>Uso inadecuado:</strong> EVOBIKE considera como uso inadecuado del vehículo la negligencia, abuso o manejo que difiera de las instrucciones proporcionadas en el manual de uso.
+        </li>
+        <li>
+          <strong>Dictamen técnico:</strong> El área de Servicio Técnico Autorizado será la instancia final encargada de evaluar el vehículo y decidir si la falla o avería cumple con los términos del certificado para ser cubierta por la garantía.
+        </li>
+        <li>
+          <strong>Exención de responsabilidad:</strong> EVOBIKE no asume responsabilidad por daños sufridos por el usuario o terceras personas; además, se exime de toda responsabilidad en casos de accidentes u otras situaciones derivadas del uso indebido del vehículo.
+        </li>
+        <li>
+          <strong>Componentes sujetos a desgaste natural:</strong> EVOBIKE reconoce como componentes sujetos a desgaste natural los siguientes elementos: llantas, pastillas o cintas de freno, sistema de transmisión, cable del acelerador, amortiguadores, bujes de suspensión trasera y pistas de dirección. Esto también incluye sustancias o materiales de consumo como aceite de suspensión y líquido de frenos. Dichos elementos no están cubiertos por la garantía, ya que se espera que experimenten desgaste como parte normal de la operación del vehículo.
+        </li>
+        <li>
+          <strong>Factores ambientales y acabados:</strong> La garantía no incluye cobertura por corrosión ni por el deterioro de la pintura, cromado, niquelado u otros daños causados por condiciones ambientales adversas o factores externos.
+        </li>
+        <li>
+          <strong>Gastos externos excluidos:</strong> Es importante tener en cuenta que la garantía no se extiende a gastos externos, tales como pinchazos de llantas, impactos en la batería, daños a piezas de plástico o espejos, ni a tareas de limpieza o lubricación del vehículo.
+        </li>
+        <li>
+          <strong>Mantenimiento preventivo obligatorio:</strong> Para que la garantía sea válida, deberá presentarse el tarjetón o carta de mantenimiento proporcionado por el distribuidor —el cual únicamente se realizará en el taller autorizado con el Servicio Técnico—, así como las firmas correspondientes a cada mantenimiento preventivo realizado para su correcto funcionamiento, contando con una extensión máxima de <strong>5 días naturales</strong> posteriores a cada fecha marcada.
+        </li>
+      </ol>
+
+      <div class="address-callout">
+        <strong>Centro de Servicio Técnico Autorizado EVOBIKE:</strong> Calle Roble #1000, Col. Fresno, Cortázar, Guanajuato.
+      </div>
+
+      <footer class="sheet-footer">
+        <span>EVOBIKE · Políticas de Garantía</span>
+        <span>Página 1 de 3</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 2 ==================== -->
+    <section class="sheet">
+      <header class="sheet-header">
+        <img src="evobike.jpg" alt="EVOBIKE Logo" class="sheet-logo" />
+        <div class="sheet-title-block">
+          <h2>Excepciones y Carta de Servicios</h2>
+          <p>Vigencia: <span id="p2Range">—</span></p>
+        </div>
+      </header>
+
+      <h3 class="doc-section-title">Excepciones y Causas de Anulación de Garantía</h3>
+
+      <ul class="exceptions-list">
+        <li>Problemas derivados de conectar cables, cortos circuitos por mal uso o modificaciones en controlador, motor, sistema eléctrico, suspensión, frenos o cualquier otro componente que no sea original ni esté respaldado por EVOBIKE.</li>
+        <li>Problemas resultantes de sobrecarga o descarga excesiva de las baterías.</li>
+        <li>Problemas que tengan su origen en impactos o choques del vehículo.</li>
+        <li>Problemas surgidos como consecuencia de eventos externos tales como inundaciones, terremotos, incendios, accidentes, robos o daños originados en situaciones fortuitas.</li>
+        <li>Problemas causados por el uso de lubricantes que no estén recomendados.</li>
+        <li>Problemas generados por una acumulación excesiva de suciedad en los componentes electrónicos.</li>
+        <li>Problemas resultantes de la falta de sustitución oportuna de las piezas de desgaste natural del vehículo.</li>
+        <li>Problemas que se deban a un inadecuado almacenamiento del vehículo.</li>
+        <li>La garantía quedará anulada automáticamente en caso de que las baterías presenten ácido derramado o se encuentren infladas.</li>
+        <li>Todas las reparaciones realizadas en EVOBIKE incurrirán en un costo adicional por concepto de mano de obra de nuestros técnicos, independientemente de la cobertura de la garantía.</li>
+        <li>La garantía quedará anulada en caso de que no se presenten los mantenimientos preventivos en el taller de Servicio Técnico Autorizado en tiempo y fecha designados en la Carta de Servicios, con una tolerancia máxima de 5 días naturales adicionales a las fechas marcadas y con la firma del técnico que realiza el mantenimiento.</li>
+      </ul>
+
+      <h3 class="doc-section-title">Carta de Servicios Preventivos (Cada 2 Meses)</h3>
+      <p class="service-intro">
+        Presente este documento en cada visita programada en el Taller Autorizado (<strong>Calle Roble #1000, Col. Fresno, Cortázar, Guanajuato</strong>). Cada servicio cuenta con una extensión máxima de 5 días naturales posteriores a la fecha indicada.
+      </p>
+
+      <table class="service-table">
+        <thead>
+          <tr>
+            <th>Servicio Preventivo</th>
+            <th>Fecha Programada</th>
+            <th>Fecha Límite (+5 días)</th>
+            <th>Firma y Sello del Técnico Autorizado</th>
+          </tr>
+        </thead>
+        <tbody id="serviceTableBody">
+          <!-- Generado automáticamente por JavaScript -->
+        </tbody>
+      </table>
+
+      <footer class="sheet-footer">
+        <span>EVOBIKE · Excepciones y Carta de Servicios</span>
+        <span>Página 2 de 3</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PÁGINA 3 ==================== -->
+    <section class="sheet">
+      <header class="sheet-header">
+        <img src="evobike.jpg" alt="EVOBIKE Logo" class="sheet-logo" />
+        <div class="sheet-title-block">
+          <h2>Checklist y Recomendaciones de Uso</h2>
+          <p>Guía de Inspección y Cuidado Preventivo EVOBIKE</p>
+        </div>
+      </header>
+
+      <h3 class="doc-section-title">Checklist de Inspección Preventiva</h3>
+
+      <div class="checklist-grid">
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Batería (Carga):</strong> Porcentaje de carga suficiente para tu ruta + 20% de colchón de seguridad.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Frenos (Maneta):</strong> Maneta de freno firme, sin chicoteo y sistema regenerativo funcionando correctamente.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Llantas (Presión):</strong> Presión correcta; verificar que no existan clavos, cortes ni desgaste irregular.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Luces y Claxon:</strong> Revisar funcionamiento de luz alta, baja, stop, direccionales y claxon.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Espejos:</strong> Bien ajustados, firmes y limpios para una visibilidad óptima.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Cadena / Correa:</strong> Limpia, lubricada y con tensión correcta (aunque requieren menos mantenimiento, se estiran igual).</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Tornillería:</strong> Revisión rápida de ejes, manubrio y posapiés; aunque vibra menos que una de combustión, también puede aflojarse.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Suspensión:</strong> Sin fugas de aceite en las barras y con rebote normal.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Pantalla / Display:</strong> Sin errores, códigos extraños ni testigos de advertencia encendidos.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Cargador y Puerto:</strong> Puerto de carga limpio, libre de tierra o humedad; cable en buen estado y sin daños.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Frenos (Desgaste):</strong> Verificar grosor de pastillas/discos y nivel adecuado de líquido de frenos.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Batería (Salud):</strong> Revisar estado de salud en la app o display si el modelo lo permite; evitar descargas al 0%.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Llantas (Alineación):</strong> Inspeccionar desgaste general, alineación y mantener presión según el manual.</div>
+        </div>
+        <div class="check-item">
+          <div class="check-box"></div>
+          <div><strong>Software / Firmware:</strong> Actualizar el firmware en caso de que el fabricante haya lanzado una actualización.</div>
+        </div>
+        <div class="check-item" style="grid-column: span 2;">
+          <div class="check-box"></div>
+          <div><strong>Limpieza de Contactos:</strong> Mantener el puerto de carga y los contactos de la batería completamente limpios y libres de sarro.</div>
+        </div>
+      </div>
+
+      <h3 class="doc-section-title">Recomendaciones Importantes de Cuidado y Seguridad</h3>
+
+      <div class="reco-grid">
+        <div class="reco-card">
+          <h4>Temperatura</h4>
+          <p>Las baterías son sensibles a temperaturas extremas: evita exponerlas a calor superior a <strong>+40 °C</strong> o frío por debajo de <strong>0 °C</strong>, ya que disminuye su rendimiento y vida útil.</p>
+        </div>
+        <div class="reco-card">
+          <h4>Hábitos de Carga</h4>
+          <p>Lo ideal es mantener la batería entre el <strong>20% y 80%</strong> para prolongar su vida útil. Realiza cargas al 100% únicamente antes de recorridos largos.</p>
+        </div>
+        <div class="reco-card">
+          <h4>Contacto con Agua</h4>
+          <p>La mayoría de los modelos son resistentes a la lluvia ligera; sin embargo, <strong>nunca laves a presión directa</strong> el puerto de carga, el motor ni los componentes electrónicos.</p>
+        </div>
+        <div class="reco-card">
+          <h4>Seguridad y Visibilidad</h4>
+          <p>Debido a que las bicicletas eléctricas son silenciosas, utiliza el <strong>claxon y las luces</strong> oportunamente para hacerte notar ante peatones y vehículos. La seguridad es primero.</p>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>EVOBIKE · Checklist y Recomendaciones</span>
+        <span>Página 3 de 3</span>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    const meses = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+
+    const etiquetasServicio = [
+      "1er Servicio (2 meses)",
+      "2do Servicio (4 meses)",
+      "3er Servicio (6 meses)",
+      "4to Servicio (8 meses)",
+      "5to Servicio (10 meses)",
+      "6to Servicio (12 meses)"
+    ];
+
+    function parseLocalDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addMonthsSafe(date, monthsToAdd) {
+      const targetYear = date.getFullYear();
+      const targetMonth = date.getMonth() + monthsToAdd;
+      const originalDay = date.getDate();
+
+      const firstOfTarget = new Date(targetYear, targetMonth, 1);
+      const lastDayOfTarget = new Date(
+        firstOfTarget.getFullYear(),
+        firstOfTarget.getMonth() + 1,
+        0
+      ).getDate();
+
+      return new Date(
+        firstOfTarget.getFullYear(),
+        firstOfTarget.getMonth(),
+        Math.min(originalDay, lastDayOfTarget)
+      );
+    }
+
+    function addDays(date, days) {
+      const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      result.setDate(result.getDate() + days);
+      return result;
+    }
+
+    function formatLong(date) {
+      return `${date.getDate()} de ${meses[date.getMonth()]} del ${date.getFullYear()}`;
+    }
+
+    function formatShort(date) {
+      const dd = String(date.getDate()).padStart(2, "0");
+      const mm = String(date.getMonth() + 1).padStart(2, "0");
+      const yyyy = date.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function updateDocument() {
+      const startInput = document.getElementById("startDate").value;
+      if (!startInput) return;
+
+      const startDate = parseLocalDate(startInput);
+      const endDate = addMonthsSafe(startDate, 12);
+
+      const startLong = formatLong(startDate);
+      const endLong = formatLong(endDate);
+      const startShort = formatShort(startDate);
+      const endShort = formatShort(endDate);
+
+      document.getElementById("sidebarEndDate").textContent = endLong;
+      document.getElementById("docIssueShort").textContent = startShort;
+      document.getElementById("docStartLong").textContent = startLong;
+      document.getElementById("docEndLong").textContent = endLong;
+      document.getElementById("clauseStartLong").textContent = startLong;
+      document.getElementById("clauseEndLong").textContent = endLong;
+      document.getElementById("p2Range").textContent = `${startShort} al ${endShort}`;
+
+      const tbody = document.getElementById("serviceTableBody");
+      tbody.innerHTML = "";
+
+      for (let i = 1; i <= 6; i++) {
+        const serviceDate = addMonthsSafe(startDate, i * 2);
+        const limitDate = addDays(serviceDate, 5);
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="col-service">${etiquetasServicio[i - 1]}</td>
+          <td class="col-date">${formatShort(serviceDate)}</td>
+          <td class="col-limit">Hasta ${formatShort(limitDate)}</td>
+          <td class="col-sign"></td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function bindTextField(inputId, outputId) {
+      const input = document.getElementById(inputId);
+      const output = document.getElementById(outputId);
+      input.addEventListener("input", () => {
+        output.textContent = input.value.trim();
+      });
+    }
+
+    // Inicializar con la fecha actual del dispositivo
+    (function init() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+
+      const startDateInput = document.getElementById("startDate");
+      startDateInput.value = `${yyyy}-${mm}-${dd}`;
+      startDateInput.addEventListener("change", updateDocument);
+
+      bindTextField("ownerName", "docOwner");
+      bindTextField("bikeModel", "docModel");
+      bindTextField("serialNumber", "docSerial");
+      bindTextField("invoiceNumber", "docInvoice");
+      bindTextField("dealerName", "docDealer");
+
+      updateDocument();
+    })();
+  </script>
+</body>
+</html>
